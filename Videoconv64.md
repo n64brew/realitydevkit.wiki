@@ -2,10 +2,10 @@ Videoconv64 is Libdragon's tool to create video/audio streams that can be used f
 
 ## Feature list
 
- * Based on [ffmpeg](https://github.com/DragonMinded/libdragon/wiki/Video-playback), so it supports basically all known video/audio formats as input for the conversion. `ffmpeg` must be installed on your PC before you can use `videoconv64`.
+ * Based on [ffmpeg](https://github.com/n64brew/libdragon/wiki/Video-playback), so it supports basically all known video/audio formats as input for the conversion. `ffmpeg` must be installed on your PC before you can use `videoconv64`.
  * Conversion of video tracks into Libdragon supported video codecs (MPEG-1 and H.264), respecting the internal implementation limits.
  * Automatic support for anamorphic and letterboxed videos, fully respecting the video aspect ratio
- * Conversion of audio tracks into Libdragon supported audio codecs (VADPCM and Opus), using [Audioconv64](https://github.com/DragonMinded/libdragon/wiki/Audioconv64)
+ * Conversion of audio tracks into Libdragon supported audio codecs (VADPCM and Opus), using [Audioconv64](https://github.com/n64brew/libdragon/wiki/Audioconv64)
  * Conversion of subtitle tracks into Libdragon's optimized `.sub64` format, that supports basic styling and positioning
  * Simple, configurable resolution (`--width`)
  * Simple, configurable quality knob (`--quality 0..100`)

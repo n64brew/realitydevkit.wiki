@@ -425,6 +425,6 @@ A robust loader for a 4 MiB target should follow a sequence similar to this:
 ## 7. References
 
 - [Doug Lea malloc source used for the allocator discussion](https://github.com/ennorehling/dlmalloc/blob/master/malloc.c)
-- [libdragon scratch allocator implementation, `preview` branch](https://github.com/DragonMinded/libdragon/blob/preview/src/scratch.c)
-- [libdragon scratch allocator public API, `preview` branch](https://github.com/DragonMinded/libdragon/blob/preview/include/scratch.h)
+- [libdragon scratch allocator implementation, `preview` branch](https://github.com/n64brew/libdragon/blob/preview/src/scratch.c)
+- [libdragon scratch allocator public API, `preview` branch](https://github.com/n64brew/libdragon/blob/preview/include/scratch.h)
 - [Nintendo 64 RDRAM overview](https://n64brew.dev/wiki/RDRAM)

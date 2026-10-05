@@ -12,9 +12,9 @@ The playback is RSP-accelerated with a custom microcode that obtains decent perf
 
 ## How to compress a WAV file
 
-Opus compression is transparently integrated in the [`audioconv64`](https://github.com/DragonMinded/libdragon/wiki/Audioconv64) tool and the `wav64` file format. Audioconv64 is libdragon's tool to convert input WAV files into libdragon's optimized `wav64` file format. 
+Opus compression is transparently integrated in the [`audioconv64`](https://github.com/n64brew/libdragon/wiki/Audioconv64) tool and the `wav64` file format. Audioconv64 is libdragon's tool to convert input WAV files into libdragon's optimized `wav64` file format. 
 
-See [`audioconv64`](https://github.com/DragonMinded/libdragon/wiki/Audioconv64) for more information in general to the compression process.
+See [`audioconv64`](https://github.com/n64brew/libdragon/wiki/Audioconv64) for more information in general to the compression process.
 
 ## How to playback
 

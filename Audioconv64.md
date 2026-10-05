@@ -1,8 +1,8 @@
 Audioconv64 is a libdragon tool to convert audio files into formats optimized for playback on N64. It currently handles three different kind of files:
 
- * WAV/MP3 files (streamed music format, or sound effects). These can be converted into `.wav64` files, which are then handled by the [wav64.h](https://github.com/DragonMinded/libdragon/blob/trunk/include/wav64.h) library.
- * XM modules (sequenced music format). These can be converted into `.xm64` files, which are handled by the [xm64.h](https://github.com/DragonMinded/libdragon/blob/trunk/include/xm64.h) library.
- * YM audio files (chiptune "8-bit like" music, originally designed for the AY-3-8910 PSG chip). These can be converted into the .ym64 format, that can be handled by the [ym64.h](https://github.com/DragonMinded/libdragon/blob/trunk/include/ym64.h) library.
+ * WAV/MP3 files (streamed music format, or sound effects). These can be converted into `.wav64` files, which are then handled by the [wav64.h](https://github.com/n64brew/libdragon/blob/trunk/include/wav64.h) library.
+ * XM modules (sequenced music format). These can be converted into `.xm64` files, which are handled by the [xm64.h](https://github.com/n64brew/libdragon/blob/trunk/include/xm64.h) library.
+ * YM audio files (chiptune "8-bit like" music, originally designed for the AY-3-8910 PSG chip). These can be converted into the .ym64 format, that can be handled by the [ym64.h](https://github.com/n64brew/libdragon/blob/trunk/include/ym64.h) library.
  
 The command line help of audioconv64 highlights the main options, divided by the various supported formats:
 
@@ -114,7 +114,7 @@ Converting: music.wav => ./music.wav64 (vadpcm)
 
 ### wav64: Opus audio compression
 
-This is a huge topic by itself so we moved it to [Opus decompression](https://github.com/DragonMinded/libdragon/wiki/Opus-decompression)
+This is a huge topic by itself so we moved it to [Opus decompression](https://github.com/n64brew/libdragon/wiki/Opus-decompression)
 
 ### wav64: Allow for seeking
 
@@ -126,7 +126,7 @@ Uncompressed wav64 files can be freely seeked at any point. Compressed wav64 fil
 
 The first two approaches are preferred when seekpoints refer to specific points in the audio track that will be explicitly seeked by the code (eg: scene changes). The third is the best when you just need the possibility of "seek forward" or "seek backward", like an audio player.
 
-To seek at runtime, use [`wav64_seek()`](https://github.com/DragonMinded/libdragon/blob/96b9ca36071499883c5f05836bbb1b492b652583/include/wav64.h#L158-L171). The function will find the closest seekpoint to the specified timestamp, and seek. The exact timestamp at which the seek was performed is returned.
+To seek at runtime, use [`wav64_seek()`](https://github.com/n64brew/libdragon/blob/96b9ca36071499883c5f05836bbb1b492b652583/include/wav64.h#L158-L171). The function will find the closest seekpoint to the specified timestamp, and seek. The exact timestamp at which the seek was performed is returned.
 
 > [!NOTE] 
 > Seeking is only available in the preview branch
@@ -139,7 +139,7 @@ By default, xm64 files are compressed to save space. The big amount of data in a
 
 The default option for `--xm-compress` is VADPCM with Huffman disabled (so it acts as if `--xm-compress=1,huffman=false` is specified). This is different from wav64 where huffman is enabled by default. Again, this is a tradeoff for ROM space vs performance, as decoding huffman on multiple channels does have an impact in CPU time. Notice that Opus compression is not supported for xm64 files, because running multiple Opus codecs in parallel for a multi-channel xm64 file would be impossible in real-time on a Nintendo 64, and would also require quite a bit of RAM (as the Opus decoding state is not so small).
 
-The rest of the data of the XM file (mostly, headers and patterns) is just binary data, whose compression can be tuned with `--xm-compress-data`. This is just standard [asset compression](https://github.com/DragonMinded/libdragon/wiki/Compression) so it follows the same algorithms described there. As usual, level 1 compression is used by default.
+The rest of the data of the XM file (mostly, headers and patterns) is just binary data, whose compression can be tuned with `--xm-compress-data`. This is just standard [asset compression](https://github.com/n64brew/libdragon/wiki/Compression) so it follows the same algorithms described there. As usual, level 1 compression is used by default.
 
 ### How to share samples across different xm64 files
 

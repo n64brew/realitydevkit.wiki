@@ -8,7 +8,7 @@ What you have to do is:
 
 * **Use the same framebuffer resolution**. It's not required to change framebuffer resolution depending on TV type.
 * **Make sure to activate the VI resampling.** The last parameter of `display_init()` must be either `FILTERS_RESAMPLE`, `FILTERS_RESAMPLE_ANTIALIAS`, or `FILTERS_RESAMPLE_ANTIALIAS_DEDITHER`, so basically anything that contains the word `RESAMPLE`. This is useful to avoid scaling artifacts on PAL.
-* **Do not assume that your main loop will run at a fixed refresh rate**, like 50 Hz or 60 Hz. You can use [`display_get_delta_time()`](https://github.com/DragonMinded/libdragon/blob/1b6426fc89c933961bc21af406e1df3be09d25d1/include/display.h#L404-L417) to get the so called "delta time": how much has passed since last frame. Make sure to use this value when calculating updates to your logic, physics or animations. If you don't this, your game speed will likely be 16.6% slower on PAL consoles than on NTSC consoles.
+* **Do not assume that your main loop will run at a fixed refresh rate**, like 50 Hz or 60 Hz. You can use [`display_get_delta_time()`](https://github.com/n64brew/libdragon/blob/1b6426fc89c933961bc21af406e1df3be09d25d1/include/display.h#L404-L417) to get the so called "delta time": how much has passed since last frame. Make sure to use this value when calculating updates to your logic, physics or animations. If you don't this, your game speed will likely be 16.6% slower on PAL consoles than on NTSC consoles.
 
 Following these simple guidelines is all you have to do to make your game NTSC, PAL, and MPAL compatible. The rest of this page provides further insights.
 
@@ -20,7 +20,7 @@ Given that Libdragon ROMs support all regions, you can force emulators to use a 
 
 Native video resolution is different on NTSC/MPAL vs PAL. In fact, PAL pixels are not perfect squares: they are wider than they are tall. On a same-size, 4:3 TV, NTSC will fill the display with approximately 640x480 perfectly square pixels, whereas PAL will fill it with 640x576 rectangular pixels (please note that this is a simplification of a very complex topic). So for instance, to draw a perfect square, you can fill 32x32 TV dots on NTSC, but on PAL you must instead fill 32x38 TV dots.
 
-Your framebuffer, meanwhile, can be of any size: in fact, you can create a custom framebuffer size by simply setting the width and height fields of [`resolution_t`](https://github.com/DragonMinded/libdragon/blob/1b6426fc89c933961bc21af406e1df3be09d25d1/include/display.h#L117-L120) and passing it to `display_init()`. For now, let's assume you use 320x240, which is the most popular resolution.
+Your framebuffer, meanwhile, can be of any size: in fact, you can create a custom framebuffer size by simply setting the width and height fields of [`resolution_t`](https://github.com/n64brew/libdragon/blob/1b6426fc89c933961bc21af406e1df3be09d25d1/include/display.h#L117-L120) and passing it to `display_init()`. For now, let's assume you use 320x240, which is the most popular resolution.
 
 By default, libdragon takes your framebuffer, whatever size it is, and stretches it to fill the 640x480 or 640x576 display. This allows to perfectly preserve the original 4:3 aspect ratio - on PAL, some lines will get doubled (and filtered) but the final picture will be exactly 4:3. This means that you can draw a 32x32 pixel square in your framebuffer, and it will be automatically scaled to cover 32x38 TV dots on PAL, so that it will still appear as a perfect square.
 

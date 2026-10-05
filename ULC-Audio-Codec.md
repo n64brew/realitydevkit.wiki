@@ -20,7 +20,7 @@ stream, while the RSP performs the IMDCT, overlap/lapping, output scaling, and s
 
 ## How to compress a WAV file
 
-Encoding is handled in [audioconv64](https://github.com/DragonMinded/libdragon/wiki/Audioconv64) and produces wav64
+Encoding is handled in [audioconv64](https://github.com/n64brew/libdragon/wiki/Audioconv64) and produces wav64
 files, just like the other audio codecs in Libdragon. ULC provides some more command line flags to control bitrate & 
 quality. The encoder can work in a “variable bit rate” (VBR), “average bit rate” (ABR) and “constant bitrate” (CBR) 
 mode. Typically you would want to use either the VBR mode with a fixed quality, or the ABR mode for exact file sizes.
@@ -42,7 +42,7 @@ ABR with 96kbits/s:
 ```sh
 $N64_INST/bin/audioconv64 --wav-compress ulc,mode=abr,bitrate=96 music.wav
 ```
-See [audioconv64](https://github.com/DragonMinded/libdragon/wiki/Audioconv64) for general information about the
+See [audioconv64](https://github.com/n64brew/libdragon/wiki/Audioconv64) for general information about the
 conversion process.
 
 ## How to playback
@@ -105,6 +105,6 @@ At playback time, libdragon:
 ULC uses overlapping transform blocks, so decoding requires preroll blocks before producing usable samples.
 Libdragon handles this internally for stream start, loops, and seeks.
 
-If you are inclined, have a look at the [wav64_ulc.c source](https://github.com/DragonMinded/libdragon/blob/preview/src/audio/wav64_ulc.c). 
+If you are inclined, have a look at the [wav64_ulc.c source](https://github.com/n64brew/libdragon/blob/preview/src/audio/wav64_ulc.c). 
 The source has extensive comments and the CPU part of the decoder is not too hard to understand. The nibble based syntax
 for storing block coefficients is a particularly elegant detail in ULC.

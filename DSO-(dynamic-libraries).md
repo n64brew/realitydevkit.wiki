@@ -12,6 +12,6 @@ Dynamic libraries have the `.dso` extension, and can be loaded using the standar
  * Stack traces and symbols are correctly resolved also across dynamic library boundaries, so they also show symbol names, filenames and line numbers for source files linked into a DSO.
  * GDB debugging integration is also provided automatically; when you debug via gdb (eg: with Ares), you will be able to put breakpoints also in DSOs that are not loaded yet, and they will resolve correctly when the DSO is loaded.
 
-Two examples are provided to show how to use dynamic libraries. Have a look at https://github.com/DragonMinded/libdragon/tree/preview/examples/overlays.
+Two examples are provided to show how to use dynamic libraries. Have a look at https://github.com/n64brew/libdragon/tree/preview/examples/overlays.
 
 At the moment, n64.mk setups compilation of DSOs in a way that libdragon itself (all used parts of it) is always included in full into the main binary, while DSOs only contain user code.

@@ -1,6 +1,6 @@
 # Changelog of the stable branch.
 
-This pages lists all main features that have been merged to the stable branch (`trunk`), and is updated quarterly. Bug fixes or small feature tweaks are not listed here. If you want to see the upcoming features, have a look at the [preview branch](https://github.com/DragonMinded/libdragon/wiki/Preview-branch) which is where features are developed and stabilized.
+This pages lists all main features that have been merged to the stable branch (`trunk`), and is updated quarterly. Bug fixes or small feature tweaks are not listed here. If you want to see the upcoming features, have a look at the [preview branch](https://github.com/n64brew/libdragon/wiki/Preview-branch) which is where features are developed and stabilized.
 
 ## 2026 Q1
 
@@ -14,13 +14,13 @@ Thanks to improved understanding of the EEPROM hardware on real cartridges, we w
 
 Libdragon now features comprehensive import and rendering support for text fonts. Fonts can be converted directly from TrueType (TTF), OpenType (OTF), OpenType SVG color fonts, and BMFont assets into the native `.font64` format with the new `mkfont` tool. The conversion pipeline automatically detects monochrome and anti-aliased fonts, generates optimized texture atlases within N64 hardware constraints, preserves kerning information, and supports optional outlines with configurable thickness. Runtime-configurable colors are available for monochrome and anti-aliased fonts, while color fonts are rasterized and packed using selectable texture formats for maximum flexibility and memory efficiency.
 
-For more information, please refer to the [Mkfont](https://github.com/DragonMinded/libdragon/wiki/Mkfont) wiki page.
+For more information, please refer to the [Mkfont](https://github.com/n64brew/libdragon/wiki/Mkfont) wiki page.
 
 ## 2025 Q3
 
 ### New controller module (`joypad`) with first-class GameCube controller support
 
-The [`joypad`](https://github.com/DragonMinded/libdragon/blob/trunk/include/joypad.h) module is a new abstraction to unify N64 and GameCube Joypad input styles into a more-common interface. GameCube controllers are now fully and transparently supported, including dual analog stick input, as well as other Joypad devices of all shapes and sizes, and their accessories. Performance is also improved with the usage of synchronous Joybus commands replaced with an asynchronous model so that games aren't burning CPU cycles waiting on a slow serial interface.
+The [`joypad`](https://github.com/n64brew/libdragon/blob/trunk/include/joypad.h) module is a new abstraction to unify N64 and GameCube Joypad input styles into a more-common interface. GameCube controllers are now fully and transparently supported, including dual analog stick input, as well as other Joypad devices of all shapes and sizes, and their accessories. Performance is also improved with the usage of synchronous Joybus commands replaced with an asynchronous model so that games aren't burning CPU cycles waiting on a slow serial interface.
 
 ### Memory usage information
 
@@ -34,23 +34,23 @@ WAV64 now supports real-time Opus (CELT) decompression that can be used for comp
 
 Compression ratios are around 15:1 for audio files which makes them 4 or 5 times smaller than their VADPCM counterparts. At runtime, all wav64 can be played back exactly in the same way, irrespective of the compression level. The only difference is that you must explicitly initialize playback of Opus files by calling `wav64_init_compression(3)`. This basically tells libdragon to link support for decompression of level 3 WAV64 files.
 
-For more information about Opus in libdragon (including benchmarks), please refer to the [Opus decompression](https://github.com/DragonMinded/libdragon/wiki/Opus-decompression) wiki page.
+For more information about Opus in libdragon (including benchmarks), please refer to the [Opus decompression](https://github.com/n64brew/libdragon/wiki/Opus-decompression) wiki page.
 
 ### Dynamic library support (DSOs)
 
 Libdragon now supports the creation of dynamic libraries (sometimes called "overlays"), that allows to load and unload portions of code at runtime. This allows to reduce memory consumption for parts of code which are not necessary to be always available. For instance, each actor could be compiled into its own dynamic library, and loaded / unloaded depending on the game area where the player is.
 
-Dynamic libraries have the `.dso` extension, and can be loaded using the standard POSIX API `dlopen()`. Functions in the dynamic library can be accessed via `dlsym()` and then called through a normal function pointer. To create a DSO, use the new `n64dso` tool. For more information, please refer to the [DSO](https://github.com/DragonMinded/libdragon/wiki/DSO-(dynamic-libraries)) wiki page.
+Dynamic libraries have the `.dso` extension, and can be loaded using the standard POSIX API `dlopen()`. Functions in the dynamic library can be accessed via `dlsym()` and then called through a normal function pointer. To create a DSO, use the new `n64dso` tool. For more information, please refer to the [DSO](https://github.com/n64brew/libdragon/wiki/DSO-(dynamic-libraries)) wiki page.
 
 ## 2024 Q4
 
 ### Improved boot (open-source IPL3)
 
-The IPL3 (boot code part of the ROM) is now a fully [open-source, clean-room implementation](https://github.com/DragonMinded/libdragon/tree/trunk/boot) with many, many improvements over the proprietary one that was used in commercial games. It boots about 5 times faster than before (eg: a 350 KiB ELF file is booted in ~100 ms rather than ~550 ms) and supports decompressing ELF files on the fly. Moreover, it is not necessary to calculate a ROM checksum anymore as we felt that the checksum is not useful anymore in the modern world, which simplifies building a Z64 file.
+The IPL3 (boot code part of the ROM) is now a fully [open-source, clean-room implementation](https://github.com/n64brew/libdragon/tree/trunk/boot) with many, many improvements over the proprietary one that was used in commercial games. It boots about 5 times faster than before (eg: a 350 KiB ELF file is booted in ~100 ms rather than ~550 ms) and supports decompressing ELF files on the fly. Moreover, it is not necessary to calculate a ROM checksum anymore as we felt that the checksum is not useful anymore in the modern world, which simplifies building a Z64 file.
 
-Thanks to [ELF file compression](https://github.com/DragonMinded/libdragon/wiki/Compression#compressing-game-code) and the absence of a checksum, simple ROMs are much smaller than before. A basic hello world is now ~150 KiB, for instance. This speeds up real hardware testing, especially when using flashcards with SD or with slow USB (like Everdrive 64).
+Thanks to [ELF file compression](https://github.com/n64brew/libdragon/wiki/Compression#compressing-game-code) and the absence of a checksum, simple ROMs are much smaller than before. A basic hello world is now ~150 KiB, for instance. This speeds up real hardware testing, especially when using flashcards with SD or with slow USB (like Everdrive 64).
 
-You can refer to the [README file](https://github.com/DragonMinded/libdragon/blob/trunk/boot/README.md) for more details on IPL3. As a developer, you don't need to do anything special to use it or benefit from it. Just build your ROM using up-to-date libdragon, and the new IPL3 will be used automatically by the build system, and the main ELF binary will also be automatically compressed. 
+You can refer to the [README file](https://github.com/n64brew/libdragon/blob/trunk/boot/README.md) for more details on IPL3. As a developer, you don't need to do anything special to use it or benefit from it. Just build your ROM using up-to-date libdragon, and the new IPL3 will be used automatically by the build system, and the main ELF binary will also be automatically compressed. 
 
 ## 2024 Q2
 
@@ -65,7 +65,7 @@ Moreover, `audioconv64` now also accepts MP3 files as source files instead of pl
 
 ### New `fmath.h` library
 
-A new library [`fmath.h`](https://github.com/DragonMinded/libdragon/blob/trunk/include/fmath.h) has been added to provide fast approximations of mathematical functions that are useful in the game programming context.
+A new library [`fmath.h`](https://github.com/n64brew/libdragon/blob/trunk/include/fmath.h) has been added to provide fast approximations of mathematical functions that are useful in the game programming context.
 
 Moreover, `n64.mk` now enables `-ffast-math` by default, which is meant to provide a better programming environment for (retro) game programming, in addition to producing faster code.
 
@@ -83,17 +83,17 @@ You can now run `dumpdfs` to list and exact filesystem contents directly on a `.
 
 The asset library has been improved by changing the level 2 algorithm (from lzh5 to aplib/apultra) and adding a new level 3 algorithm (Shinkler). Level 2 algorithm is now a compelling choice because it is only a bit slower than level 1 (LZ4) while providing a much higher compression ratio (similar or better to gzip). On the other hand, level 3 has best in class ratio (similar to xz on PC), and is quite slow at decompressing, so it can be a good choice for cold data.
 
-See our [wiki page on compression](https://github.com/DragonMinded/libdragon/wiki/Compression) for more information and benchmarks.
+See our [wiki page on compression](https://github.com/n64brew/libdragon/wiki/Compression) for more information and benchmarks.
 
-Remember that compression algorithms and bitstreams are [**not** guaranteed to be stable](https://github.com/DragonMinded/libdragon/wiki/API-stability#general-overview) so you should not commit compressed files as source assets in your repository. Always commit the original files and let the compression happens as part of the build pipeline.
+Remember that compression algorithms and bitstreams are [**not** guaranteed to be stable](https://github.com/n64brew/libdragon/wiki/API-stability#general-overview) so you should not commit compressed files as source assets in your repository. Always commit the original files and let the compression happens as part of the build pipeline.
 
 ### Add FPS calculator
 
-You can now call [`display_get_fps()`](https://github.com/DragonMinded/libdragon/blob/51326fc9dc01b1e8a6eada231557d70ae5fb3391/include/display.h#L265-L270) to acquire the current framerate. This is a very common request, especially while developing.
+You can now call [`display_get_fps()`](https://github.com/n64brew/libdragon/blob/51326fc9dc01b1e8a6eada231557d70ae5fb3391/include/display.h#L265-L270) to acquire the current framerate. This is a very common request, especially while developing.
 
 ### Added `audio_push` API
 
-A new [`audio_push()`](https://github.com/DragonMinded/libdragon/blob/51326fc9dc01b1e8a6eada231557d70ae5fb3391/include/audio.h#L179-L205) has been added to the low-level audio library, to simplify the task of pushing samples out to the hardware. This is an alternative to [`audio_write_begin()`](https://github.com/DragonMinded/libdragon/blob/51326fc9dc01b1e8a6eada231557d70ae5fb3391/include/audio.h#L147-L167) / [`audio_write_end()`](https://github.com/DragonMinded/libdragon/blob/51326fc9dc01b1e8a6eada231557d70ae5fb3391/include/audio.h#L169-L177), which are the zero-copy APIs for maximum performance but more stringent requirements. A third, older alternative (`audio_write()`) is now deprecated.
+A new [`audio_push()`](https://github.com/n64brew/libdragon/blob/51326fc9dc01b1e8a6eada231557d70ae5fb3391/include/audio.h#L179-L205) has been added to the low-level audio library, to simplify the task of pushing samples out to the hardware. This is an alternative to [`audio_write_begin()`](https://github.com/n64brew/libdragon/blob/51326fc9dc01b1e8a6eada231557d70ae5fb3391/include/audio.h#L147-L167) / [`audio_write_end()`](https://github.com/n64brew/libdragon/blob/51326fc9dc01b1e8a6eada231557d70ae5fb3391/include/audio.h#L169-L177), which are the zero-copy APIs for maximum performance but more stringent requirements. A third, older alternative (`audio_write()`) is now deprecated.
 
 
 ## 2024 Q1
@@ -115,9 +115,9 @@ The sprite format, together with the `mksprite` generation tool, has been vastly
  * Embedding of texture parameters (repetitions, mirroring, etc.)
  * Compression
 
-See the page dedicate to the [`mksprite` tool](https://github.com/DragonMinded/libdragon/wiki/Mksprite) for more information. The command line syntax is also changed to adhere the common standard for CLI tools (options prefixed with dashes, etc.), though the old syntax is silently accepted for full backward compatibility.
+See the page dedicate to the [`mksprite` tool](https://github.com/n64brew/libdragon/wiki/Mksprite) for more information. The command line syntax is also changed to adhere the common standard for CLI tools (options prefixed with dashes, etc.), though the old syntax is silently accepted for full backward compatibility.
 
-Together with these changes, a new [sprite library](https://github.com/DragonMinded/libdragon/blob/trunk/include/sprite.h) has been added. You can now call `sprite_load()` to load a sprite, and there are several functions to access all the above features (eg: access the single mipmaps, or the embedded palette).
+Together with these changes, a new [sprite library](https://github.com/n64brew/libdragon/blob/trunk/include/sprite.h) has been added. You can now call `sprite_load()` to load a sprite, and there are several functions to access all the above features (eg: access the single mipmaps, or the embedded palette).
 
 ```NOTE:``` Compatibility with existing codebases that call `mksprite` with the old syntax and manually loads sprites from the filesystem and cast their contents to `sprite_t` has been preserved, but is limited to the old functionalities. Once you switch to the new `mksprite` syntax, you need also to switch to the sprite library, or the code will not work anymore.
 
@@ -134,9 +134,9 @@ Builtin FatFS has been upgraded to R0.15 Patch3.
 ### New logo
 
 Libdragon now has a nice logo, designed by Spooky Илюха and Cedar Branch:<br/>
-<img src="https://github.com/DragonMinded/libdragon/assets/127010686/1167a1e7-6773-4a67-97d4-d251c12ef8ba" width="200">
+<img src="https://github.com/n64brew/libdragon/assets/127010686/1167a1e7-6773-4a67-97d4-d251c12ef8ba" width="200">
 
-See the wiki page about [Logos](https://github.com/DragonMinded/libdragon/wiki/Logos) for more information.
+See the wiki page about [Logos](https://github.com/n64brew/libdragon/wiki/Logos) for more information.
 
 ### Reworked display filtering options
 
@@ -163,7 +163,7 @@ Libdragon now features a library to help loading asset files from the filesystem
 
 To compress files, you can use the new `mkasset` tool. Currently two compression levels are support: level 1 which is very fast and with lower compression ratio, and level 2 which is slower but with higher compression ratio. The actual algorithms at the moment are LZ4 and LZH5 respectively but this is an implementation detail. Do not commit compressed assets to your repo as the compressed format can change at any time; instead, compress them during the build.
 
-For more information, refer to the new [Compression](https://github.com/DragonMinded/libdragon/wiki/Compression) page in the wiki.
+For more information, refer to the new [Compression](https://github.com/n64brew/libdragon/wiki/Compression) page in the wiki.
 
 ## 2023 Q2
 
@@ -209,9 +209,9 @@ The change also allowed files on the SD card to be generated using the correct t
 
 ### Binary toolchain built via CI
 
-Historically, libdragon has provided a script to build a toolchain on a Linux system, but the user had to build the toolchain on their own computer. The only alternative for a long time was the usage of a Docker container. Now, libdragon builds via CI an [updated toolchain](https://github.com/DragonMinded/libdragon/releases/tag/toolchain-continuous-prerelease) that is uploaded on GitHub, for Windows and Linux (deb/rpm). 
+Historically, libdragon has provided a script to build a toolchain on a Linux system, but the user had to build the toolchain on their own computer. The only alternative for a long time was the usage of a Docker container. Now, libdragon builds via CI an [updated toolchain](https://github.com/n64brew/libdragon/releases/tag/toolchain-continuous-prerelease) that is uploaded on GitHub, for Windows and Linux (deb/rpm). 
 
-Please make sure to follow the [installation instructions](https://github.com/DragonMinded/libdragon/wiki/Installing-libdragon).
+Please make sure to follow the [installation instructions](https://github.com/n64brew/libdragon/wiki/Installing-libdragon).
 
 ### FPU Exceptions activated by default
 
@@ -274,9 +274,9 @@ Some initial support has also be added to help leaving the RCP in idle state. Fo
 
 ### New `surface_t` structure
 
-Libdragon now defines [`surface_t`](https://github.com/DragonMinded/libdragon/blob/trunk/include/surface.h) which is an arbitrary rectangular surface, with a specific pixel format ([`tex_format_t`](https://github.com/DragonMinded/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/include/surface.h#L100-L113)).
+Libdragon now defines [`surface_t`](https://github.com/n64brew/libdragon/blob/trunk/include/surface.h) which is an arbitrary rectangular surface, with a specific pixel format ([`tex_format_t`](https://github.com/n64brew/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/include/surface.h#L100-L113)).
 
-This is a building block upon which the new rdpq library will build upon (in the unstable branch). `display_lock()` has been updated to return a `surface_t*` now, so that it's possible to easily access the pixels of the current framebuffer if needed. Also [`graphics.h`](https://github.com/DragonMinded/libdragon/blob/trunk/include/graphics.h) (the CPU-based drawing API) has been updated to draw upon a generic `surface_t*`, so that it can be used also on off-screen memory buffers.
+This is a building block upon which the new rdpq library will build upon (in the unstable branch). `display_lock()` has been updated to return a `surface_t*` now, so that it's possible to easily access the pixels of the current framebuffer if needed. Also [`graphics.h`](https://github.com/n64brew/libdragon/blob/trunk/include/graphics.h) (the CPU-based drawing API) has been updated to draw upon a generic `surface_t*`, so that it can be used also on off-screen memory buffers.
 
 ### Make `dma_read_async` / `dma_write_async` APIs work on the full PI range
 
@@ -288,19 +288,19 @@ The newer DMA APIs `dma_read_async` and `dma_write_async` (together with the raw
 
 ### Support for CART interrupts
 
-Devices on the cartridge connectors (eg: flashcarts, 64DD) can generate an interrupt called `CART`. It is now possible to register a handler for this interrupt via [`register_CART_handler()`](https://github.com/DragonMinded/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/src/interrupt.c#L518) and enable it via [`set_CART_interrupt(true)`](https://github.com/DragonMinded/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/src/interrupt.c#L688). 
+Devices on the cartridge connectors (eg: flashcarts, 64DD) can generate an interrupt called `CART`. It is now possible to register a handler for this interrupt via [`register_CART_handler()`](https://github.com/n64brew/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/src/interrupt.c#L518) and enable it via [`set_CART_interrupt(true)`](https://github.com/n64brew/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/src/interrupt.c#L688). 
 
 In fact, it is possible to register multiple interrupts as there will probably be more libraries that could wait for it (eg: a flashcard library and a 64DD library).
 
 ### Misc new APIs
 
- * [`debug_hexdump()`](https://github.com/DragonMinded/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/include/debug.h#L206) dumps a binary buffer to the debug channel, with a nice formatted hexdump format, including ASCII conversion.
- * [`malloc_uncached_aligned()`](https://github.com/DragonMinded/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/src/n64sys.c#L228-L242) allows to allocate an uncached memory buffer (just like `malloc_uncached`) but specifying an alignment for the base pointer.
- * [`rsp_write_begin()`](https://github.com/DragonMinded/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/include/rspq.h#L412-L444) / `rspq_write_arg()` / `rspq_write_end()` allow to call a RSPQ function in an overlay with more than 16 arguments, which is the limit for the standard `rspq_write()` function. This is currently used in the unstable channel for the RDP triangle primitive that might require many different parameters.
+ * [`debug_hexdump()`](https://github.com/n64brew/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/include/debug.h#L206) dumps a binary buffer to the debug channel, with a nice formatted hexdump format, including ASCII conversion.
+ * [`malloc_uncached_aligned()`](https://github.com/n64brew/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/src/n64sys.c#L228-L242) allows to allocate an uncached memory buffer (just like `malloc_uncached`) but specifying an alignment for the base pointer.
+ * [`rsp_write_begin()`](https://github.com/n64brew/libdragon/blob/8b10174bbe5c4d83d3cd1081a0cd2c692a57a0ec/include/rspq.h#L412-L444) / `rspq_write_arg()` / `rspq_write_end()` allow to call a RSPQ function in an overlay with more than 16 arguments, which is the limit for the standard `rspq_write()` function. This is currently used in the unstable channel for the RDP triangle primitive that might require many different parameters.
 
 ### Add workaround for AI hardware bug
 
-A [workaround](https://github.com/DragonMinded/libdragon/commit/dd87a633521bce2b34997a29b59887f26cf930f6) has been added for the rare case of hitting a AI hardware bug that causes sound corruptions when the audio buffers happen to have some specific page alignment. The bug is also accurately reproduced on emulators such as Ares.
+A [workaround](https://github.com/n64brew/libdragon/commit/dd87a633521bce2b34997a29b59887f26cf930f6) has been added for the rare case of hitting a AI hardware bug that causes sound corruptions when the audio buffers happen to have some specific page alignment. The bug is also accurately reproduced on emulators such as Ares.
 
 ## 2022 Q2
 

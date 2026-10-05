@@ -1,12 +1,12 @@
 Mkfont is the tool that is used to import a font from TrueType / OpenType format and convert it into the libdragon native `.font64` format. Mkfont is a sophisticated tool that performs many advanced optimizations automatically depending on the provided file. This page explains the various options and give some examples of the possible conversions.
 
-In addition to standard TrueTypes, mkfont also supports also colored fonts ([OpenType SVG fonts](https://www.colorfonts.wtf)) and pure bitmap fonts in the [BMFont format](https://www.angelcode.com/products/bmfont/doc/file_format.html) ([example](https://github.com/DragonMinded/libdragon/blob/preview/examples/fontgallery/assets/CakeIcing.fnt)). OpenType colored fonts are always rasterized to bitmaps during conversion. 
+In addition to standard TrueTypes, mkfont also supports also colored fonts ([OpenType SVG fonts](https://www.colorfonts.wtf)) and pure bitmap fonts in the [BMFont format](https://www.angelcode.com/products/bmfont/doc/file_format.html) ([example](https://github.com/n64brew/libdragon/blob/preview/examples/fontgallery/assets/CakeIcing.fnt)). OpenType colored fonts are always rasterized to bitmaps during conversion. 
 
 AngelCode BMFont is a tool that is normally used to convert TrueTypes to bitmaps, but it has also become a standard for providing bitmap fonts in PNG format and their associated metadata (list of glyphs, positions within the picture, etc.). Notice that you shouldn't use the BMFont to convert TrueType fonts (mkfont has many more N64-specific optimizations); the support is meant just for bitmap formats.
 
-To quickly test a font, just drop it among the assets of the [fontgallery example](https://github.com/DragonMinded/libdragon/tree/preview/examples/fontgallery) and rebuild it. You can tweak conversions options in the `Makefile` if needed, but default conversion often gives a first reasonable result.
+To quickly test a font, just drop it among the assets of the [fontgallery example](https://github.com/n64brew/libdragon/tree/preview/examples/fontgallery) and rebuild it. You can tweak conversions options in the `Makefile` if needed, but default conversion often gives a first reasonable result.
 
-If you want to learn how to draw text on the screen using a `.font64` file crated by Mkfont, you can have a look at the documentation at the top of [rdpq_text.h](https://github.com/DragonMinded/libdragon/blob/preview/include/rdpq_text.h) to get a feeling of the API. The documentation there contains also several examples.
+If you want to learn how to draw text on the screen using a `.font64` file crated by Mkfont, you can have a look at the documentation at the top of [rdpq_text.h](https://github.com/n64brew/libdragon/blob/preview/include/rdpq_text.h) to get a feeling of the API. The documentation there contains also several examples.
 
 ## Supported font types
 
@@ -14,11 +14,11 @@ rdpq_font currently supports 5 different font types:
 
 | Name | High contrast | Low contrast |
 | -- |  -- | -- |
-| **Monochrome**. Old school fonts, hand drawn pixel by pixel. Each pixel is either solid or transparent, there is no aliasing. Today they are shipped in TTF format. These fonts lack an outline so typically they don't look very well in a low contrast setting. | <a href="https://github.com/DragonMinded/libdragon/assets/1014109/beac397f-afa9-4d01-b25c-bafc095caf1f"><img width="700" alt="Screenshot 2024-06-24 alle 13 59 49" src="https://github.com/DragonMinded/libdragon/assets/1014109/beac397f-afa9-4d01-b25c-bafc095caf1f"></a> | <a href="https://github.com/DragonMinded/libdragon/assets/1014109/7d651152-b17a-496a-a345-fecdc53ed94c"><img width="700" alt="Screenshot 2024-06-24 alle 13 59 52" src="https://github.com/DragonMinded/libdragon/assets/1014109/7d651152-b17a-496a-a345-fecdc53ed94c"></a> |
-| **Monochrome with outline**. mkfont allows to add an outline to monochrome fonts during conversion. Doing this to monochrome fonts usually helps a lot with readability in low-contrast setting, at the expense of making the font roughly twice as big in memory. Both the color of the fill and the color of the outline can be changed at runtime. | <a href="https://github.com/DragonMinded/libdragon/assets/1014109/2ab62366-60c1-4ac0-ba12-8d4ed265f9c3"><img width="752" alt="Screenshot 2024-06-24 alle 13 57 11" src="https://github.com/DragonMinded/libdragon/assets/1014109/2ab62366-60c1-4ac0-ba12-8d4ed265f9c3"></a> | <a href="https://github.com/DragonMinded/libdragon/assets/1014109/c085d8cb-50fe-40cc-bcb2-39d23732a67a"><img width="752" alt="Screenshot 2024-06-24 alle 13 57 34" src="https://github.com/DragonMinded/libdragon/assets/1014109/c085d8cb-50fe-40cc-bcb2-39d23732a67a"></a> |
-| **Aliased**. This is a standard, modern font face. While technically the font is still made of a single color, the font is fully anti-aliased (as each pixel encodes a transparency factor, like an alpha channel). Aliased fonts look extremely beautiful and round on CRTs even at 320x240, but sometimes they look a bit "blurry" in emulators (especially without upscaling). | <a href="https://github.com/DragonMinded/libdragon/assets/1014109/2170799c-3504-4b39-a5ff-f7606bd8d67a"><img width="752" alt="Screenshot 2024-06-24 alle 13 58 23" src="https://github.com/DragonMinded/libdragon/assets/1014109/2170799c-3504-4b39-a5ff-f7606bd8d67a"></a> | <a href="https://github.com/DragonMinded/libdragon/assets/1014109/304f19b0-6e8b-469a-80b8-2fd66ff720de"><img width="752" alt="Screenshot 2024-06-24 alle 13 58 26" src="https://github.com/DragonMinded/libdragon/assets/1014109/304f19b0-6e8b-469a-80b8-2fd66ff720de"></a> |
-| **Aliased with outline**. Just like for monochrome fonts, mkfont also allows to create outlines for aliased fonts. In this case, the size of the outline can be tuned with subpixel precision, so for instance it is possible to request a 1.5 pixel outline for a slightly bolder look. Both the outline color and the fill color can be changed at runtime. | <a href="https://github.com/DragonMinded/libdragon/assets/1014109/d4dde1b1-8fa6-499a-b9fc-32b7d4fc8b85"><img width="752" alt="Screenshot 2024-06-24 alle 15 48 45" src="https://github.com/DragonMinded/libdragon/assets/1014109/d4dde1b1-8fa6-499a-b9fc-32b7d4fc8b85"></a> | <a href="https://github.com/DragonMinded/libdragon/assets/1014109/91b0b964-ee5f-4552-84a6-4d71dcfd450a"><img width="752" alt="Screenshot 2024-06-24 alle 15 48 51" src="https://github.com/DragonMinded/libdragon/assets/1014109/91b0b964-ee5f-4552-84a6-4d71dcfd450a"></a> |
-| **Bitmap fonts**. These fonts can come from either colored TTF/OTF files (containing bitmaps or SVG), or BMFont files, as they are shipped as PNGs. This gives full creativity to the designer, as the font can embed gradients, or colors of any sort. Obviously, the font color cannot be changed at runtime, as it is pre-colored. At the same time, the font can contain outlines or drop-shadows to help in low contrast settings. | <a href="https://github.com/DragonMinded/libdragon/assets/1014109/f7267f13-f150-41d2-b17c-b171f54bf29f"><img width="752" alt="Screenshot 2024-06-24 alle 15 51 13" src="https://github.com/DragonMinded/libdragon/assets/1014109/f7267f13-f150-41d2-b17c-b171f54bf29f"></a> | <a href="https://github.com/DragonMinded/libdragon/assets/1014109/88c12afb-16cb-4ecf-8eae-1382a722902e"> <img width="752" alt="Screenshot 2024-06-24 alle 15 51 19" src="https://github.com/DragonMinded/libdragon/assets/1014109/88c12afb-16cb-4ecf-8eae-1382a722902e"></a>
+| **Monochrome**. Old school fonts, hand drawn pixel by pixel. Each pixel is either solid or transparent, there is no aliasing. Today they are shipped in TTF format. These fonts lack an outline so typically they don't look very well in a low contrast setting. | <a href="https://github.com/n64brew/libdragon/assets/1014109/beac397f-afa9-4d01-b25c-bafc095caf1f"><img width="700" alt="Screenshot 2024-06-24 alle 13 59 49" src="https://github.com/n64brew/libdragon/assets/1014109/beac397f-afa9-4d01-b25c-bafc095caf1f"></a> | <a href="https://github.com/n64brew/libdragon/assets/1014109/7d651152-b17a-496a-a345-fecdc53ed94c"><img width="700" alt="Screenshot 2024-06-24 alle 13 59 52" src="https://github.com/n64brew/libdragon/assets/1014109/7d651152-b17a-496a-a345-fecdc53ed94c"></a> |
+| **Monochrome with outline**. mkfont allows to add an outline to monochrome fonts during conversion. Doing this to monochrome fonts usually helps a lot with readability in low-contrast setting, at the expense of making the font roughly twice as big in memory. Both the color of the fill and the color of the outline can be changed at runtime. | <a href="https://github.com/n64brew/libdragon/assets/1014109/2ab62366-60c1-4ac0-ba12-8d4ed265f9c3"><img width="752" alt="Screenshot 2024-06-24 alle 13 57 11" src="https://github.com/n64brew/libdragon/assets/1014109/2ab62366-60c1-4ac0-ba12-8d4ed265f9c3"></a> | <a href="https://github.com/n64brew/libdragon/assets/1014109/c085d8cb-50fe-40cc-bcb2-39d23732a67a"><img width="752" alt="Screenshot 2024-06-24 alle 13 57 34" src="https://github.com/n64brew/libdragon/assets/1014109/c085d8cb-50fe-40cc-bcb2-39d23732a67a"></a> |
+| **Aliased**. This is a standard, modern font face. While technically the font is still made of a single color, the font is fully anti-aliased (as each pixel encodes a transparency factor, like an alpha channel). Aliased fonts look extremely beautiful and round on CRTs even at 320x240, but sometimes they look a bit "blurry" in emulators (especially without upscaling). | <a href="https://github.com/n64brew/libdragon/assets/1014109/2170799c-3504-4b39-a5ff-f7606bd8d67a"><img width="752" alt="Screenshot 2024-06-24 alle 13 58 23" src="https://github.com/n64brew/libdragon/assets/1014109/2170799c-3504-4b39-a5ff-f7606bd8d67a"></a> | <a href="https://github.com/n64brew/libdragon/assets/1014109/304f19b0-6e8b-469a-80b8-2fd66ff720de"><img width="752" alt="Screenshot 2024-06-24 alle 13 58 26" src="https://github.com/n64brew/libdragon/assets/1014109/304f19b0-6e8b-469a-80b8-2fd66ff720de"></a> |
+| **Aliased with outline**. Just like for monochrome fonts, mkfont also allows to create outlines for aliased fonts. In this case, the size of the outline can be tuned with subpixel precision, so for instance it is possible to request a 1.5 pixel outline for a slightly bolder look. Both the outline color and the fill color can be changed at runtime. | <a href="https://github.com/n64brew/libdragon/assets/1014109/d4dde1b1-8fa6-499a-b9fc-32b7d4fc8b85"><img width="752" alt="Screenshot 2024-06-24 alle 15 48 45" src="https://github.com/n64brew/libdragon/assets/1014109/d4dde1b1-8fa6-499a-b9fc-32b7d4fc8b85"></a> | <a href="https://github.com/n64brew/libdragon/assets/1014109/91b0b964-ee5f-4552-84a6-4d71dcfd450a"><img width="752" alt="Screenshot 2024-06-24 alle 15 48 51" src="https://github.com/n64brew/libdragon/assets/1014109/91b0b964-ee5f-4552-84a6-4d71dcfd450a"></a> |
+| **Bitmap fonts**. These fonts can come from either colored TTF/OTF files (containing bitmaps or SVG), or BMFont files, as they are shipped as PNGs. This gives full creativity to the designer, as the font can embed gradients, or colors of any sort. Obviously, the font color cannot be changed at runtime, as it is pre-colored. At the same time, the font can contain outlines or drop-shadows to help in low contrast settings. | <a href="https://github.com/n64brew/libdragon/assets/1014109/f7267f13-f150-41d2-b17c-b171f54bf29f"><img width="752" alt="Screenshot 2024-06-24 alle 15 51 13" src="https://github.com/n64brew/libdragon/assets/1014109/f7267f13-f150-41d2-b17c-b171f54bf29f"></a> | <a href="https://github.com/n64brew/libdragon/assets/1014109/88c12afb-16cb-4ecf-8eae-1382a722902e"> <img width="752" alt="Screenshot 2024-06-24 alle 15 51 19" src="https://github.com/n64brew/libdragon/assets/1014109/88c12afb-16cb-4ecf-8eae-1382a722902e"></a>
 
 For TTF fonts, `mkfont` will automatically detect if a file is aliased or monochrome and choose the appropriate type. To add an outline, you must specify `--outline 1` on the command line (see below). If you want an aliased font file to render in monochrome, you can use `--monochrome`, but normally the result is not very pretty.
 
@@ -26,7 +26,7 @@ For TTF fonts, `mkfont` will automatically detect if a file is aliased or monoch
 
 When mkfont processes a font, it creates texture atlases, which are bitmaps where all glyphs are rasterized and packed together in the smallest possible form factor, while still respecting N64 RDP hardware texture limits.
 
-<img width="894" alt="Screenshot 2024-06-17 alle 17 50 32" src="https://github.com/DragonMinded/libdragon/assets/1014109/d260b5f7-9081-4176-8d27-a63d71445780">
+<img width="894" alt="Screenshot 2024-06-17 alle 17 50 32" src="https://github.com/n64brew/libdragon/assets/1014109/d260b5f7-9081-4176-8d27-a63d71445780">
 
 Depending on the font type (explained before), atlases use different pixel formats. 
 
@@ -58,7 +58,7 @@ rdpq_text_register_font(ROBOTO, rdpq_font_load("rom:/Roboto-Medium.font64"));
 rdpq_text_printf(NULL, ROBOTO, 100, 100, "Hello, %s!", "world");
 ```
 
-You will normally want to run this as part of your Makefile (see fontgallery's [Makefile](https://github.com/DragonMinded/libdragon/blob/preview/examples/fontgallery/Makefile) for an example), but running `mkfont` manually can be useful to test its features.
+You will normally want to run this as part of your Makefile (see fontgallery's [Makefile](https://github.com/n64brew/libdragon/blob/preview/examples/fontgallery/Makefile) for an example), but running `mkfont` manually can be useful to test its features.
 
 > [!TIP]
 > If you use libdragon docker, remember to use `libdragon exec mkfont` to run mkfont, or any other tool.
@@ -124,7 +124,7 @@ collecting kerning information
 compressed: ./Roboto-Medium.font64 (4680 -> 3459, ratio 73.9%)
 ```
 
-<img width="258" src="https://github.com/DragonMinded/libdragon/assets/1014109/e4b0f818-3801-4c77-be4c-655dc626f506">
+<img width="258" src="https://github.com/n64brew/libdragon/assets/1014109/e4b0f818-3801-4c77-be4c-655dc626f506">
 
 But if you try to raise the size to 16, it ends up being split into two atlases:
 
@@ -140,9 +140,9 @@ compressed: ./Roboto-Medium.font64 (6592 -> 4699, ratio 71.3%)
 ```
 
 First atlas:<br/>
-<img width="378" src="https://github.com/DragonMinded/libdragon/assets/1014109/e32b84f3-2c5f-4b6a-952a-e7c9709f9412">
+<img width="378" src="https://github.com/n64brew/libdragon/assets/1014109/e32b84f3-2c5f-4b6a-952a-e7c9709f9412">
 <br/>Second atlas:<br/>
-<img width="42" src="https://github.com/DragonMinded/libdragon/assets/1014109/d10c1c40-fcff-47c7-8c7c-0ea9f31897aa">
+<img width="42" src="https://github.com/n64brew/libdragon/assets/1014109/d10c1c40-fcff-47c7-8c7c-0ea9f31897aa">
 
 Multiple atlases are handled just as well at runtime by minimizing texture loads and switches, but they are still more resource intensive to handle.
 
@@ -186,7 +186,7 @@ After exporting, using Unicode glyphs is as easy as referencing them in your sou
 rdpq_text_printf(NULL, FONT_ARIAL_UNICODE, 100, 100, "いつ にほんに いきますか。");
 ```
 
-<img width="360" alt="Screenshot 2024-06-17 alle 12 31 08" src="https://github.com/DragonMinded/libdragon/assets/1014109/c0bec270-f94f-4764-aa1f-523bc5969361">
+<img width="360" alt="Screenshot 2024-06-17 alle 12 31 08" src="https://github.com/n64brew/libdragon/assets/1014109/c0bec270-f94f-4764-aa1f-523bc5969361">
 
 The string must be written in UTF-8 in the source code, which should be the default of any modern programming editor.
 
@@ -205,8 +205,8 @@ The file must be encoded in UTF-8 format. When `--charset` is specified, there i
 
 By default, mkfont exports kerning information from the TTF font, if provided. Kerning allows font designers to specify spacing adjustments between specific couple of glyphs. The screenshots show a typical kerning adjustment, where some spacing is remove between the letters `T` and `a`, as the `a` glyph is small enough.
 
-<img width="200" alt="Screenshot 2024-06-16 alle 16 24 55" src="https://github.com/DragonMinded/libdragon/assets/1014109/e2a3b98c-bb7c-4a9c-82be-0f3879a605d9">
-<img width="200" alt="Screenshot 2024-06-16 alle 16 24 29" src="https://github.com/DragonMinded/libdragon/assets/1014109/45f9b652-ad56-4d6d-823e-85812ca40b92">
+<img width="200" alt="Screenshot 2024-06-16 alle 16 24 55" src="https://github.com/n64brew/libdragon/assets/1014109/e2a3b98c-bb7c-4a9c-82be-0f3879a605d9">
+<img width="200" alt="Screenshot 2024-06-16 alle 16 24 29" src="https://github.com/n64brew/libdragon/assets/1014109/45f9b652-ad56-4d6d-823e-85812ca40b92">
 
 Left image is without kerning adjustments, right image is with kerning adjustment.
 
@@ -238,7 +238,7 @@ typedef struct rdpq_textparms_s {
 
 When `WRAP_ELLIPSES` is specified, the text is truncated to the specified width, and the ellipsis character is inserted to show elision:
 
-<img width="467" alt="Screenshot 2024-06-16 alle 22 45 54" src="https://github.com/DragonMinded/libdragon/assets/1014109/4ed6275c-758f-4be2-9ed3-d11da6038a21">
+<img width="467" alt="Screenshot 2024-06-16 alle 22 45 54" src="https://github.com/n64brew/libdragon/assets/1014109/4ed6275c-758f-4be2-9ed3-d11da6038a21">
 
 By default, three ASCII full stops (U+2E `.`) are inserted as ellipses, but `--ellipses` allows to configure this. It is possible in fact to specify a custom codepoint to use for ellipses and the number of repetitions. For instance, the use the more compact Unicode ellipsis character (U+2026 `…`), the syntax to use is `--ellipses 2026,1`.
 

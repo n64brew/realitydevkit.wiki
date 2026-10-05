@@ -240,7 +240,7 @@ We decided to not support this style of ID self-allocation on Nintendo 64. In fa
 
 If you try to use an ID not allocated via `glGen*` functions, you will get an error screen like this:
 
-<img width="575" alt="Screenshot 2023-06-21 alle 10 41 11" src="https://github.com/DragonMinded/libdragon/assets/1014109/2d4a2bf7-2fcf-49fe-8530-6905c7f5e908">
+<img width="575" alt="Screenshot 2023-06-21 alle 10 41 11" src="https://github.com/n64brew/libdragon/assets/1014109/2d4a2bf7-2fcf-49fe-8530-6905c7f5e908">
 
 
 ## Texture limits

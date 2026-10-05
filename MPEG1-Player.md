@@ -1,12 +1,12 @@
 # Introduction
 
-Libdragon contains a MPEG-1 player. The player is based on [pl_mpeg](https://github.com/phoboslab/pl_mpeg), but the core algorithms have been replaced by a [RSP ucode](https://github.com/DragonMinded/libdragon/blob/unstable/src/video/rsp_mpeg1.S) that makes use of vectorization to speed up decoding.
+Libdragon contains a MPEG-1 player. The player is based on [pl_mpeg](https://github.com/phoboslab/pl_mpeg), but the core algorithms have been replaced by a [RSP ucode](https://github.com/n64brew/libdragon/blob/unstable/src/video/rsp_mpeg1.S) that makes use of vectorization to speed up decoding.
 
 The player is normally capable of playing back a 320x240 movie at 800 Kbit/s at 20 fps. You can use this as a ballpark for the expected quality.
 
 # How to encode a video
 
-Libdragon's MPEG player works with raw MPEG1 video streams. Normally, MPEG1 videos come with the `.mpg` extension which signals the presence of the `mpg` container, with interleaved video and audio. Instead, raw MPEG1 streams are normally saved with the `.m1v` extension. To play a movie with audio, then, both a `.m1v` and a `.wav64` file are required (see the [videoplayer example](https://github.com/DragonMinded/libdragon/blob/unstable/examples/videoplayer/videoplayer.c)).
+Libdragon's MPEG player works with raw MPEG1 video streams. Normally, MPEG1 videos come with the `.mpg` extension which signals the presence of the `mpg` container, with interleaved video and audio. Instead, raw MPEG1 streams are normally saved with the `.m1v` extension. To play a movie with audio, then, both a `.m1v` and a `.wav64` file are required (see the [videoplayer example](https://github.com/n64brew/libdragon/blob/unstable/examples/videoplayer/videoplayer.c)).
 
 ## Encode a video using ffmpeg
 
@@ -38,12 +38,12 @@ TMPGEnc is a proprietary video encoder specialized in MPEG-1/2, which distribute
  * Run TMPGEnc, skip the wizard.
  * Select the input file and output file at the bottom of the screen. Make sure that the option `ES (Video Only)` is selected.
 
-<img width="581" alt="Screenshot 2023-09-23 alle 23 32 21" src="https://github.com/DragonMinded/libdragon/assets/1014109/f35f12ba-e4f0-4144-86b1-a3041c7dad81">
+<img width="581" alt="Screenshot 2023-09-23 alle 23 32 21" src="https://github.com/n64brew/libdragon/assets/1014109/f35f12ba-e4f0-4144-86b1-a3041c7dad81">
 
  * Click on Settings. Select `MPEG-1 Video`, the insert the resolution and select the desired framerate. At the bottom, in `Motion Search Precision`, you can bump the level to for instance `Highest Quality (very slow)`, though this will affect encoding time, In `Rate Control Mode`, select `Constant Quality (CQ)`, then click on `Setting` and move the slider to adjust the quality level. Try levels in the range 80-95, they usually work well enough. In that same screen, edit `Maximum Bitrate` and insert a value like `1000` that puts an upper cap to the per-frame bitrate.
 
-<img width="416" alt="Screenshot 2023-09-23 alle 23 33 34" src="https://github.com/DragonMinded/libdragon/assets/1014109/1e8bd49f-ff4d-498e-a247-47b83f2904ec">
-<img width="340" alt="Screenshot 2023-09-23 alle 23 36 56" src="https://github.com/DragonMinded/libdragon/assets/1014109/adcfe9c3-c37a-49c4-8acc-ca4f84d39a73">
+<img width="416" alt="Screenshot 2023-09-23 alle 23 33 34" src="https://github.com/n64brew/libdragon/assets/1014109/1e8bd49f-ff4d-498e-a247-47b83f2904ec">
+<img width="340" alt="Screenshot 2023-09-23 alle 23 36 56" src="https://github.com/n64brew/libdragon/assets/1014109/adcfe9c3-c37a-49c4-8acc-ca4f84d39a73">
 
  * Confirm the settings, then press the `Start` button to begin encoding.
 

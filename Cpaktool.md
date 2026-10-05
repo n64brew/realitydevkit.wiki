@@ -1,6 +1,6 @@
 # cpaktool - Complete Guide
 
-[**DOWNLOAD BINARY**](https://github.com/DragonMinded/libdragon/actions/runs/17142158932/artifacts/3824090218) (requires GitHub login)
+[**DOWNLOAD BINARY**](https://github.com/n64brew/libdragon/actions/runs/17142158932/artifacts/3824090218) (requires GitHub login)
 
 ## Introduction
 
@@ -417,7 +417,7 @@ fi
 
 cpaktool is part of the open source Libdragon project. To contribute:
 
-1. **Repository**: https://github.com/DragonMinded/libdragon
+1. **Repository**: https://github.com/n64brew/libdragon
 2. **Issues**: Report bugs or request features
 3. **Pull Requests**: Contribute with code and documentation
 

@@ -4,7 +4,7 @@ This guide lists a few common hurdles when upgrading an application to the lates
 
 This guide refers to the stable version of libdragon (branch `trunk`). We strive as much as possible (within the limits of a hobby project) not to break backward compatibility. This means that all existing libdragon applications that were developed against libdragon stable should be able to upgrade libdragon version and "just recompile and run".
 
-The [preview version](https://github.com/DragonMinded/libdragon/tree/preview) of libdragon (branch `preview`) is, as the name implies, a preview of features being developed. The API is subject to change without notice breaking compatibility. If you develop against the preview version, you must be aware that an application might be impossible to recompile without changes in a few months or years, and you as the author might not be interested in that application anymore. If possible, develop against the stable branch to leave a stable legacy for future N64 enthusiasts.
+The [preview version](https://github.com/n64brew/libdragon/tree/preview) of libdragon (branch `preview`) is, as the name implies, a preview of features being developed. The API is subject to change without notice breaking compatibility. If you develop against the preview version, you must be aware that an application might be impossible to recompile without changes in a few months or years, and you as the author might not be interested in that application anymore. If possible, develop against the stable branch to leave a stable legacy for future N64 enthusiasts.
 
 ## Common problems you may encounter after upgrading
 
@@ -25,7 +25,7 @@ To fix this, you have several alternatives: you can add `-Wno-error=deprecated-d
 
 ### Compilation error related to `rdp_draw_textured_rectangle` or `MIRROR_` macros
 
-In 2019, a change to rdp.c was merged that [added the mirroring functionality](https://github.com/DragonMinded/libdragon/commit/00a6cc8e6d136cf2578a50320f6ff0814dfb6657) to existing APIs, adding one more argument to the several function calls. This broke a lot of existing libdragon applications. It was the fallout of this change that made us appreciate the important of implementing a stable API policy.
+In 2019, a change to rdp.c was merged that [added the mirroring functionality](https://github.com/n64brew/libdragon/commit/00a6cc8e6d136cf2578a50320f6ff0814dfb6657) to existing APIs, adding one more argument to the several function calls. This broke a lot of existing libdragon applications. It was the fallout of this change that made us appreciate the important of implementing a stable API policy.
 
 Unfortunately, there is no way around this: you need to add `MIRROR_DISABLED` as last argument to the affected function calls.
 
@@ -59,7 +59,7 @@ game.c:254:22: error: incompatible types when initializing type 'int' using type
 
 the fix is to change the declaration from `int` to `resolution_t`.
 
-The problem was born when we added [arbitrary resolution support](https://github.com/DragonMinded/libdragon/pull/311). In that commit, we changed `resolution_t` from being a `enum` to a `struct`. This does not break backward compatibility in general if the user correctly declared `resolution_t` whenever necessary; if instead the user code relied on the implicit conversion of an enum to `int`, the code will not compile anymore. 
+The problem was born when we added [arbitrary resolution support](https://github.com/n64brew/libdragon/pull/311). In that commit, we changed `resolution_t` from being a `enum` to a `struct`. This does not break backward compatibility in general if the user correctly declared `resolution_t` whenever necessary; if instead the user code relied on the implicit conversion of an enum to `int`, the code will not compile anymore. 
 
 ### n64tool gives an error about invalid ROM size
 
@@ -79,7 +79,7 @@ Previous versions of n64tool didn't warn against this common error, while newer 
 
 If you use `debugf()` to print logs through USB, and [UNFLoader](https://github.com/buu342/N64-UNFLoader) as host tool to display them, you might get this error after upgrading libdragon:
 
-![image](https://github.com/DragonMinded/libdragon/assets/1014109/c2aab460-3072-424a-8ae3-a735140d8535)
+![image](https://github.com/n64brew/libdragon/assets/1014109/c2aab460-3072-424a-8ae3-a735140d8535)
 
 This happens because libdragon is now using a newer USB protocol. You must upgrade UNFLoader too. The minimum supported version is currently 1.5, though you should probably upgrade to version 2 now.
 
