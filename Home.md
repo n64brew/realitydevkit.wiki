@@ -9,10 +9,10 @@ The reference documentation (which details of all the modules, header files, fun
 
 ### General
 
- * [Installing libdragon](https://github.com/n64brew/libdragon/wiki/Installing-libdragon)
- * [Logos](https://github.com/n64brew/libdragon/wiki/Logos)
- * [Projects using libdragon](https://github.com/n64brew/libdragon/wiki/Projects-using-libdragon)
- * [Debugging via gdb](https://github.com/n64brew/libdragon/wiki/Debugging-via-gdb)
+ * [Installing libdragon](https://github.com/n64brew/realitydevkit/wiki/Installing-Reality-Dev-Kit)
+ * [Logos](https://github.com/n64brew/realitydevkit/wiki/Logos)
+ * [Projects using libdragon](https://github.com/n64brew/realitydevkit/wiki/Projects-using-libdragon)
+ * [Debugging via gdb](https://github.com/n64brew/realitydevkit/wiki/Debugging-via-gdb)
 
 ### Stable branch
 
