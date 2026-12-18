@@ -1,6 +1,6 @@
-# Welcome to the libdragon wiki!
+# Welcome to the Reality Dev Kit wiki!
 
-Here you will find tutorial and troubleshooting guides for libdragon.
+Here you will find tutorial and troubleshooting guides for RDK. !!!Note!!! some links may still refer to libdragon for the time being.
 
 The reference documentation (which details of all the modules, header files, functions, etc.) is: https://libdragon.dev/ref/modules.html
 
@@ -9,7 +9,7 @@ The reference documentation (which details of all the modules, header files, fun
 
 ### General
 
- * [Installing libdragon](https://github.com/n64brew/realitydevkit/wiki/Installing-Reality-Dev-Kit)
+ * [Installing RDK](https://github.com/n64brew/realitydevkit/wiki/Installing-Reality-Dev-Kit)
  * [Logos](https://github.com/n64brew/realitydevkit/wiki/Logos)
  * [Projects using libdragon](https://github.com/n64brew/realitydevkit/wiki/Projects-using-libdragon)
  * [Debugging via gdb](https://github.com/n64brew/realitydevkit/wiki/Debugging-via-gdb)
